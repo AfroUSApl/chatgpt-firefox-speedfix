@@ -58,4 +58,48 @@ This extension reduces the live DOM workload by hiding older turns and keeping o
 ---
 
 ## Project structure
+chatgpt-firefox-speedfix/
+├─ manifest.json
+├─ background.js
+├─ content.js
+├─ popup.html
+└─ popup.js
 
+- `content.js` injects the “hide older / keep expanded” behaviour on `chatgpt.com`
+- `popup.*` provides a toolbar UI to change settings
+- `background.js` ensures defaults exist and serves settings to the content script
+
+---
+
+## Privacy
+
+This extension:
+- does **not** send data anywhere
+- does **not** collect analytics
+- does **not** make external requests
+
+Everything runs locally inside your browser.
+
+---
+
+## Troubleshooting
+
+### Settings don’t persist / popup looks empty
+Ensure you’re using the provided `popup.js` and `background.js` with the `api` wrapper:
+```js
+const api = (typeof browser !== "undefined") ? browser : chrome;
+```
+
+ChatGPT UI changed and buttons/placeholders appear wrong
+
+### ChatGPT updates its DOM occasionally.
+If the extension stops detecting message blocks correctly, tweak the selector logic in content.js (getTurnNodes()).
+
+### License
+
+MIT (recommended) — feel free to modify and share.
+
+### Disclaimer
+
+This project is not affiliated with OpenAI.
+It modifies the page locally in your browser to improve performance.
