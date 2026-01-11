@@ -1,0 +1,28 @@
+{
+  "manifest_version": 2,
+  "name": "ChatGPT Speed Fix (chatgpt.com)",
+  "version": "0.2.0",
+  "description": "Reduce lag in very large ChatGPT chats by collapsing older messages. Includes a toolbar toggle + settings.",
+  "permissions": ["storage", "tabs"],
+  "content_scripts": [
+    {
+      "matches": ["*://chatgpt.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "browser_action": {
+    "default_title": "ChatGPT Speed Fix",
+    "default_popup": "popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chatgpt-virtualizer@local",
+      "strict_min_version": "109.0"
+    }
+  }
+}
+

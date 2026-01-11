@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { font: 13px system-ui; margin: 12px; width: 240px; }
+    .row { margin: 10px 0; display: flex; align-items: center; justify-content: space-between; }
+    input[type="number"] { width: 80px; }
+    button { width: 100%; padding: 8px; }
+    .hint { opacity: 0.75; font-size: 12px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <label for="enabled">Enabled</label>
+    <input id="enabled" type="checkbox" />
+  </div>
+
+  <div class="row">
+    <label for="keepExpanded">Keep expanded</label>
+    <input id="keepExpanded" type="number" min="3" max="200" step="5" />
+  </div>
+  <div class="row">
+  <label for="hideOlder">Hide older</label>
+  <input id="hideOlder" type="checkbox" />
+</div>
+
+
+  <button id="apply">Apply to current tab</button>
+  <div class="hint">Works only on chatgpt.com</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
